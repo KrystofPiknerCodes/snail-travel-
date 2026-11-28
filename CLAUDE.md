@@ -69,7 +69,9 @@ pokud o to uživatel výslovně nepožádá — každá běžná úprava jde do 
   **Golf** — externí odkaz na `https://www.snailtravelgolf.cz/` (samostatný web,
   cílevědomě neslučovat, viz `PLAN.md`).
 - **Stránky** (`web/src/pages/`): `index.astro` (homepage), `o-nas.astro`,
-  `reference.astro`, `destinace/index.astro` (přehled + glóbus + mřížka zemí),
+  `reference.astro`, `filozofie.astro` („Proč Snail Travel?“ — text 1:1 ze
+  starého webu snailtravel.cz/proc-snail-travel, tlačítko z O nás + odkaz v patičce),
+  `destinace/index.astro` (přehled + glóbus + mřížka zemí),
   `destinace/[...slug].astro` (JEDNA šablona pro celý strom Destinace/Oblast/Hotel,
   libovolně hluboké URL přes `getStaticPaths`).
 - **Obsahové kolekce** (`web/src/content.config.ts`, Zod schéma — čti komentáře
@@ -105,11 +107,11 @@ pokud o to uživatel výslovně nepožádá — každá běžná úprava jde do 
   hotelů, ne jen v rámci stejné destinace/oblasti — Krystofovo zadání
   "ber podle gps lokace tech ostatních hotelu a dáš ty co jsou blízko".
   Golfová hřiště v okolí (z Calheta Beach PDF) záměrně NEřešeno zde — podle
-  Krystofa patří spíš na `snailtravelgolf.cz`. Tlačítko "Poptat hotel" vede
-  na `/?hotel=...&misto=...#kontakt` (homepage, protože kontaktní formulář
-  žije jen tam, `index.astro#kontakt`) — `web/public/js/kontakt-prefill.js`
-  z query stringu předvyplní pole "Kam vás to láká?" a pak URL vyčistí
-  (`history.replaceState`), ať nezůstane v adrese.
+  Krystofa patří spíš na `snailtravelgolf.cz`. Tlačítko "Poptat hotel" otevře e-mail Báře s předmětem
+  (hotel + místo) a osnovou poptávky, vedle je "Zavolat Báře". **Kontaktní
+  formulář byl 28. 11. 2026 zrušen** (klientka: chodily poptávky „jen tak“,
+  chce osobní kontakt se skutečným člověkem) — sekce `#kontakt` na homepage
+  má místo něj fotky týmu + Zavolat / Napsat e-mail. Formulář nevracet.
 - **Styly**: `web/public/css/style.css` (design system — CSS proměnné, hlavička/
   patička, `.country-grid`, atd. — historicky 1:1 kopie root `css/style.css`, dnes
   už se vyvíjí nezávisle, root kopii needitovat) + `web/public/css/destinace-detail.css`
@@ -235,7 +237,7 @@ správně — je to jen `gen-refs.py`/`gen-search-index.py`, co zůstaly pozadu.
       a Seychel (ostrovy jako `oblast`) a Botswany (golf pole). Zbytek zemí
       z migrace (viz `tools/gen-destinace-md.py`) má zatím jen základní záznam
       bez hlubší hierarchie/hotelů.
-- [ ] Kontaktní formulář napojit na backend/službu (teď jen simuluje úspěch).
+- [x] Kontaktní formulář zrušen (28. 11. 2026), nahrazen osobním kontaktem.
 - [ ] Finální hero video od klienta → přepsat `web/public/assets/hero.mp4`
       (a zvýšit `?v=`). Zvážit kompresi.
 - [ ] Naskriptovat nasazení na `gh-pages` branch (postup zdokumentovaný výše

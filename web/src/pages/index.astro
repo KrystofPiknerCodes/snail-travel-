@@ -85,6 +85,50 @@ const clanekDatum = clanek?.datum
     </div>
   </section>
 
+  <!-- ============ PROČ CESTOVAT S NÁMI ============
+       Text podle zadání klientky (28. 11. 2026): zdůraznit, čím se liší —
+       živý člověk místo formuláře, hlídání formalit, vlastní zkušenosti,
+       kompletní servis; žádné last minute ani předem nakoupené kapacity.
+       Hned pod úvodem, ať je to vidět brzy. -->
+  <section class="section pillars" id="proc-snail">
+    <div class="wrap">
+      <header class="section-head pillars-head reveal">
+        <p class="kicker">Proč cestovat s námi</p>
+        <h2 class="display">Cestovní poradenství,<br />ne katalog zájezdů</h2>
+        <p class="lead">
+          Neprodáváme last minute ani předem nakoupené hotelové kapacity.
+          Každou cestu připravujeme podle vašich přání a&nbsp;aktuální dostupnosti.
+        </p>
+      </header>
+
+      <div class="pillar-grid">
+        <div class="pillar reveal" data-kubai-trigger>
+          <Ikona name="message-circle" size={52} class="pillar-icon" />
+          <h3>Skutečný člověk</h3>
+          <p>Žádný formulář ani automatická nabídka. Mluvíte s&nbsp;člověkem, který vám cestu připraví osobně.</p>
+        </div>
+
+        <div class="pillar reveal" data-kubai-trigger data-delay="1">
+          <Ikona name="compass" size={52} class="pillar-icon" />
+          <h3>Vlastní zkušenost</h3>
+          <p>Hotely, zážitky i&nbsp;celý program doporučujeme podle toho, co jsme sami poznali na cestách.</p>
+        </div>
+
+        <div class="pillar reveal" data-kubai-trigger data-delay="2">
+          <Ikona name="hourglass" size={52} class="pillar-icon" />
+          <h3>Smysl pro detail</h3>
+          <p>Pokoj s&nbsp;výhledem, stůl u&nbsp;okna, transfer bez čekání. Každý detail ladíme ručně.</p>
+        </div>
+
+        <div class="pillar reveal" data-kubai-trigger data-delay="3">
+          <Ikona name="luggage" size={52} class="pillar-icon" />
+          <h3>Kompletní servis</h3>
+          <p>Od prvního nápadu po návrat domů. Víza, check-iny i&nbsp;změny letů pohlídáme za vás.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ DESTINACE ============ -->
   <section class="section destinations section-dark" id="destinace">
     <div class="wrap">
@@ -146,42 +190,6 @@ const clanekDatum = clanek?.datum
     <div class="dest-foot reveal">
       <a class="btn btn-ghost" href="destinace">Všechny destinace</a>
     </div>
-    </div>
-  </section>
-
-  <!-- ============ PROČ SNAIL TRAVEL / PILÍŘE ============ -->
-  <section class="section pillars" id="proc-snail">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <p class="kicker">Proč Snail Travel</p>
-        <h2 class="display">Cestování bez kompromisů</h2>
-      </header>
-
-      <div class="pillar-grid">
-        <div class="pillar reveal" data-kubai-trigger>
-          <Ikona name="compass" size={52} class="pillar-icon" />
-          <h3>Na míru</h3>
-          <p>Žádné dvě cesty nejsou stejné. Vše tvoříme od základu podle vašich přání a&nbsp;tempa.</p>
-        </div>
-
-        <div class="pillar reveal" data-kubai-trigger data-delay="1">
-          <Ikona name="lock" size={52} class="pillar-icon" />
-          <h3>Soukromí</h3>
-          <p>Diskrétnost a&nbsp;exkluzivní přístup k&nbsp;místům, kam se běžný cestovatel nedostane.</p>
-        </div>
-
-        <div class="pillar reveal" data-kubai-trigger data-delay="2">
-          <Ikona name="hourglass" size={52} class="pillar-icon" />
-          <h3>Čas</h3>
-          <p>Dáváme vám prostor cestu skutečně prožít — bez spěchu, bez kompromisů.</p>
-        </div>
-
-        <div class="pillar reveal" data-kubai-trigger data-delay="3">
-          <Ikona name="phone" size={52} class="pillar-icon" />
-          <h3>Osobní vztah</h3>
-          <p>Kdykoli nám zavoláte, telefon vám zvedne jedna z nás z týmu Snail Travel. Bez robotů. 24 hodin denně, 7 dní v týdnu.</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -398,8 +406,8 @@ const clanekDatum = clanek?.datum
         <p class="kicker">Začněme</p>
         <h2 class="display">Naplánujte<br />svou cestu</h2>
         <p class="contact-text">
-          Řekněte nám, kam vás to láká. Náš travel designér se vám ozve do&nbsp;48&nbsp;hodin
-          a&nbsp;připraví vám návrh cesty — nezávazně a&nbsp;diskrétně.
+          Žádný formulář ani automatická nabídka. Zavolejte nebo napište
+          a&nbsp;ozve se vám člověk z&nbsp;našeho týmu, který vám cestu připraví osobně.
         </p>
         <div class="contact-details">
           <a href="mailto:info@snailtravel.cz">info@snailtravel.cz</a>
@@ -407,40 +415,25 @@ const clanekDatum = clanek?.datum
         </div>
       </div>
 
-      <form class="contact-form reveal" data-delay="1" novalidate>
-        <div class="field">
-          <label for="name">Jméno</label>
-          <input type="text" id="name" name="name" autocomplete="name" required />
+      <!-- Místo formuláře (zrušen 28. 11. 2026 — chodily poptávky „jen tak“):
+           tým s fotkami + dvě přímé akce. E-mail se otevře s osnovou poptávky. -->
+      <div class="contact-people reveal" data-delay="1">
+        <p class="contact-people-label">Cestu vám připraví</p>
+        <ul class="contact-faces">
+          <li><img src="assets/team/barbora.jpg" alt="" width="88" height="88" loading="lazy" /><span>Bára</span></li>
+          <li><img src="assets/team/jitka.jpg" alt="" width="88" height="88" loading="lazy" /><span>Jitka</span></li>
+          <li><img src="assets/team/kristina.jpg" alt="" width="88" height="88" loading="lazy" /><span>Kristina</span></li>
+          <li><img src="assets/team/marcela.jpg" alt="" width="88" height="88" loading="lazy" /><span>Marcela</span></li>
+          <li><img src="assets/team/pavla.jpg" alt="" width="88" height="88" loading="lazy" /><span>Pavla</span></li>
+        </ul>
+        <div class="contact-actions">
+          <a class="btn btn-solid" href="tel:+420602552624" data-kubai-trigger><Ikona name="phone" size={20} /> Zavolat</a>
+          <a class="btn btn-ghost" href={`mailto:info@snailtravel.cz?subject=${encodeURIComponent('Poptávka cesty')}&body=${encodeURIComponent('Dobrý den,\n\nkam bychom rádi jeli:\nkdy (termín):\nkolik nás pojede:\npředstava o rozpočtu:\nspeciální přání:\n\nTelefon pro zavolání:\n')}`} data-kubai-trigger><Ikona name="mail" size={20} /> Napsat e-mail</a>
         </div>
-        <div class="field">
-          <label for="email">E‑mail</label>
-          <input type="email" id="email" name="email" autocomplete="email" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="kdy">Kdy chcete cestovat?</label>
-            <input type="text" id="kdy" name="kdy" placeholder="např. květen 2027" autocomplete="off" />
-          </div>
-          <div class="field">
-            <label for="pocet">Kolik vás pojede?</label>
-            <input type="text" id="pocet" name="pocet" placeholder="např. 2 dospělí" autocomplete="off" />
-          </div>
-        </div>
-        <div class="field">
-          <label for="message">Kam vás to láká?</label>
-          <textarea id="message" name="message" rows="3" required></textarea>
-        </div>
-        <div class="field">
-          <label for="prani">Máte speciální přání?</label>
-          <textarea id="prani" name="prani" rows="2"></textarea>
-        </div>
-        <button type="submit" class="btn btn-solid">Odeslat poptávku</button>
-        <p class="form-hint">Poptávka je nezávazná.</p>
-        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
-      </form>
+        <p class="contact-people-note"><a href="o-nas#tym">Poznejte celý tým &rarr;</a></p>
+      </div>
     </div>
   </section>
 
 </Base>
 
-<script is:inline src="js/kontakt-prefill.js?v=1"></script>
