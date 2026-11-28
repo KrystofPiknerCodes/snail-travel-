@@ -107,16 +107,19 @@ Až teď, nad ověřeným datovým modelem.
 
 ---
 
-## Milníky a platby (návrh — 100 000 Kč)
+## Milníky a platby (100 000 Kč)
 
-| # | Milník | Platba |
-|---|--------|--------|
-| 1 | Analýza hotová: dotazník vyhodnocen + brand dokument + schválený datový model | 15 000 |
-| 2 | Hlavní web: homepage + vzor destinace + vzor hotelu schváleny | 25 000 |
-| 3 | Hlavní web kompletní (všechen obsah, reference, o nás) | 20 000 |
-| 4 | Golf web kompletní | 15 000 |
-| 5 | Admin hotový + zaškolení | 15 000 |
-| 6 | Nasazení, domény, předání | 10 000 |
+Aktualizace 29. 11. 2026 (Krystof): první platba byla 20 000 (ne 15 000), druhá bude
+taky 20 000 (místo 25 000) — celkový rozpočet zůstává 100 000 Kč.
+
+| # | Milník | Platba | Stav |
+|---|--------|--------|------|
+| 1 | Analýza hotová: dotazník vyhodnocen + brand dokument + schválený datový model | 20 000 | ✅ zaplaceno |
+| 2 | Hlavní web: homepage + vzor destinace + vzor hotelu schváleny | 20 000 | další na řadě |
+| 3 | Hlavní web kompletní (všechen obsah, reference, o nás) | 20 000 | |
+| 4 | Golf web kompletní | 15 000 | |
+| 5 | Admin hotový + zaškolení | 15 000 | |
+| 6 | Nasazení, domény, předání | 10 000 | |
 
 Platba vždy po odsouhlasení milníku — kryje to obě strany a drží tempo.
 
