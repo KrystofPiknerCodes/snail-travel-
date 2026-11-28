@@ -318,14 +318,27 @@ const pageDescription =
         </div>
         )}
         <!-- Stravování — co hotel nabízí (pole strava), označená ta v ceně (strava_v_cene). -->
-        <p class="hotel-strava">
-          <span class="hotel-strava-label">Stravování</span>
-          {hotelStrava.length > 0 ? hotelStrava.map((s) => (
-            <span class:list={['hotel-strava-opt', { 'is-v-cene': s === h!.strava_v_cene }]}>
-              {STRAVA_LABEL[s]}{s === h!.strava_v_cene && <small> · v ceně</small>}
-            </span>
-          )) : <span class="hotel-strava-missing">⚠ Doplnit od klienta — možnosti stravování</span>}
-        </p>
+        <!-- Vzhled (Krystof 28. 11. 2026: „ne odznáčky, prostě pod tím, hezčí"):
+             jedna tenká kapsle — ikona příboru + popisek, pak možnosti oddělené
+             vlasovou linkou; ta v ceně zlatě s malou cedulkou „v ceně". -->
+        <div class="hotel-strava" data-kubai-trigger>
+          <span class="hotel-strava-head">
+            <Ikona name="utensils" size={20} />
+            <span class="hotel-strava-label">Stravování</span>
+          </span>
+          {hotelStrava.length > 0 ? (
+            <ul class="hotel-strava-list">
+              {hotelStrava.map((s) => (
+                <li class:list={['hotel-strava-opt', { 'is-v-cene': s === h!.strava_v_cene }]}>
+                  <span>{STRAVA_LABEL[s]}</span>
+                  {s === h!.strava_v_cene && <span class="hotel-strava-tag">v ceně</span>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span class="hotel-strava-missing">⚠ Doplnit od klienta</span>
+          )}
+        </div>
       </div>
     </div>
   )}
