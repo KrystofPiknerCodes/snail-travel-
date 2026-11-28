@@ -6,7 +6,8 @@
 // vlastní piktogram, použita nejbližší existující (nové se nekreslí).
 
 export const ODZNAKY_SLUGY = [
-  'all-inclusive', 'wellness', 'plazove', 'jen-dospeli', 'eko', 'wow', 's-detmi',
+  // All inclusive už není odznáček, ale možnost stravování (STRAVA_SLUGY níž) — Krystof 28. 11. 2026
+  'wellness', 'plazove', 'jen-dospeli', 'eko', 'wow', 's-detmi',
   'ayurveda', 'barefoot', 'eurovikend', 'exoticky', 'fly-drive', 'golf', 'ledove',
   'plavby', 'vlaky', 'lyzovani', 'pobytovy', 'poznavaci', 'vily', 'safari',
   'stopover', 'seniori',
@@ -21,7 +22,6 @@ export interface OdznakInfo {
 }
 
 export const ODZNAKY: Record<OdznakSlug, OdznakInfo> = {
-  'all-inclusive': { label: 'All inclusive', ikona: 'cocktail', skupina: 'A' },
   wellness: { label: 'Wellness', ikona: 'droplet', skupina: 'A' },
   plazove: { label: 'Plážové hotely', ikona: 'beach-umbrella', skupina: 'A' },
   'jen-dospeli': { label: 'Pouze pro dospělé', ikona: 'sofa', skupina: 'A' },

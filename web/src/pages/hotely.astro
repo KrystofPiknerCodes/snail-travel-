@@ -48,8 +48,7 @@ const mapData = items
   .filter((i) => i.hotel.data.poloha)
   .map((i) => ({ id: i.hotel.id, nazev: i.hotel.data.nazev, href: i.href, lat: i.hotel.data.poloha!.lat, lng: i.hotel.data.poloha!.lng }));
 const odznakyList = ODZNAKY_SLUGY.filter((s) => items.some((i) => i.hotel.data.odznaky.includes(s)));
-// Zaměření bez All inclusive — to je strava (filtr Strava), dvakrát to mátlo.
-const zamereniList = odznakyList.filter((s) => s !== 'all-inclusive');
+const zamereniList = odznakyList;
 ---
 
 <Base

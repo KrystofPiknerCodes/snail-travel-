@@ -267,7 +267,8 @@ const hotelCollection = defineCollection({
     odznaky: z
       .array(
         z.enum([
-          'all-inclusive', 'wellness', 'plazove', 'jen-dospeli', 'eko', 'wow', 's-detmi',
+          // 'all-inclusive' zrušeno jako odznáček (28. 11. 2026) — je to strava, viz pole strava
+          'wellness', 'plazove', 'jen-dospeli', 'eko', 'wow', 's-detmi',
           'ayurveda', 'barefoot', 'eurovikend', 'exoticky', 'fly-drive', 'golf', 'ledove',
           'plavby', 'vlaky', 'lyzovani', 'pobytovy', 'poznavaci', 'vily', 'safari',
           'stopover', 'seniori',

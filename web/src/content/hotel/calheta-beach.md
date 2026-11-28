@@ -94,5 +94,5 @@ strava: [all-inclusive]
 strava_v_cene: all-inclusive
 # řetězec doplněn z veřejných informací (listopad 2026), k ověření klientem
 retezec: Savoy Signature
-odznaky: [all-inclusive, plazove]
+odznaky: [plazove]
 ---
