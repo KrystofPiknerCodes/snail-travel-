@@ -163,4 +163,13 @@ export const LINKA = [
   icon('sun',
     `<circle cx="12" cy="12" r="4.2" ${SOFT}/><g data-n="r"><path d="M12 2.8v2 M12 19.2v2 M2.8 12h2 M19.2 12h2 M5.5 5.5l1.4 1.4 M17.1 17.1l1.4 1.4 M5.5 18.5l1.4-1.4 M17.1 6.9l1.4-1.4"/></g>`,
     O, (p, E) => set(E.r, { transform: `${rot(45 * p.o, 12, 12)} translate(12 12) scale(${f(1 + 0.08 * bump(p.o))}) translate(-12 -12)` })),
+
+  // Posuvníky (tlačítko Filtr): tři linky s jezdci, jezdci se při najetí rozjedou.
+  icon('sliders',
+    `<path d="M4 7h16 M4 12h16 M4 17h16"/><circle data-n="a" cx="8" cy="7" r="2.2" ${SOFT}/><circle data-n="b" cx="15" cy="12" r="2.2" ${SOFT}/><circle data-n="c" cx="10" cy="17" r="2.2" ${SOFT}/>`,
+    O, (p, E) => {
+      set(E.a, { cx: f(8 + 6 * bump(p.o)) });
+      set(E.b, { cx: f(15 - 6 * bump(p.o)) });
+      set(E.c, { cx: f(10 + 4 * bump(p.o)) });
+    }),
 ];

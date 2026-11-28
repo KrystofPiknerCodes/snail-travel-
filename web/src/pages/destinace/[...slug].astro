@@ -15,6 +15,8 @@ import MapaMista from '../../components/MapaMista.astro';
 import CenaTag from '../../components/CenaTag.astro';
 import PhotoSwiper from '../../components/PhotoSwiper.astro';
 import HotelCard from '../../components/HotelCard.astro';
+import HotelFiltr from '../../components/HotelFiltr.astro';
+import { filtrData, type FiltrPolozka } from '../../lib/hotelFiltr';
 import { ODZNAKY, STRAVA_SLUGY, STRAVA_LABEL } from '../../lib/odznaky';
 import { czechNbsp } from '../../lib/typography';
 import {
@@ -119,6 +121,24 @@ const hotelHref = (hotel: HotelEntry) => {
 };
 const hotelLokace = (hotel: HotelEntry) =>
   resolveAncestors(hotel.data.nadrazena, destinaceById).map((c) => c.data.nazev).join(' / ');
+
+// Filtr hotelů na destinaci (Zájezdy) a oblasti (seznam hotelů) — Kristýna 28. 11. 2026.
+// Oblast hotelu = přímý rodič, pokud je typu 'oblast'. Upozornění k filtru
+// (filtr_poznamky) bere nejbližší záznam v řetězu, který je má (oblast dědí od destinace).
+const filtrPolozka = (hotel: HotelEntry): FiltrPolozka => {
+  const rodic = destinaceById.get(hotel.data.nadrazena);
+  const hChain = resolveAncestors(hotel.data.nadrazena, destinaceById);
+  return {
+    hotel,
+    zeme: hChain[0]?.data.nazev ?? d?.nazev ?? '',
+    oblast: rodic?.data.typ === 'oblast' ? rodic.data.nazev : undefined,
+  };
+};
+const filtrPoznamky = kind !== 'hotel'
+  ? ([entry as DestEntry, ...[...chain].reverse()].find((e) => e.data.filtr_poznamky.length > 0)?.data.filtr_poznamky ?? [])
+  : [];
+const zajezdyFiltr = hotelyDestinace.map(filtrPolozka);
+const primeFiltr = hotelyPrime.map(filtrPolozka);
 
 // ---- Hotel ----
 const h = kind === 'hotel' ? (entry as HotelEntry).data : null;
@@ -553,11 +573,14 @@ const pageDescription =
             )}
             </>
           ) : (
-            <ul class="country-grid reveal" data-delay="1">
-              {hotelyPrime.map((hotel) => (
-                <HotelCard hotel={hotel} href={`${basePath}/${hotel.id}`} lokace={hotelyPrimeLokace} rel={rel} />
+            <>
+            <HotelFiltr items={primeFiltr} kontext="oblast" poznamky={filtrPoznamky} />
+            <ul class="country-grid hf-grid reveal" data-delay="1" id="hfGrid">
+              {hotelyPrime.map((hotel, i) => (
+                <HotelCard hotel={hotel} href={`${basePath}/${hotel.id}`} lokace={hotelyPrimeLokace} rel={rel} data={filtrData(primeFiltr[i], i)} />
               ))}
             </ul>
+            </>
           )}
         </div>
       </section>
@@ -775,7 +798,8 @@ const pageDescription =
             <p class="lead">Všechny hotely, které na {d!.nazev} nabízíme, od cenově dostupných po ikonické adresy.</p>
           </header>
 
-          <ul class="country-grid reveal" data-delay="1" id="zajezdyGrid">
+          <HotelFiltr items={zajezdyFiltr} kontext="destinace" poznamky={filtrPoznamky} />
+          <ul class="country-grid hf-grid reveal" data-delay="1" id="hfGrid">
             {hotelyDestinace.map((hotel, i) => (
               <HotelCard
                 hotel={hotel}
@@ -783,13 +807,14 @@ const pageDescription =
                 lokace={hotelLokace(hotel)}
                 rel={rel}
                 class={i >= VIDITELNYCH_HOTELU ? 'is-more' : ''}
+                data={filtrData(zajezdyFiltr[i], i)}
               />
             ))}
           </ul>
 
           {hotelyDestinace.length > VIDITELNYCH_HOTELU && (
             <div class="cta-row country-grid-cta">
-              <button class="btn btn-ghost country-grid-toggle" type="button" aria-expanded="false" aria-controls="zajezdyGrid">
+              <button class="btn btn-ghost country-grid-toggle" type="button" aria-expanded="false" aria-controls="hfGrid">
                 <span class="btn-ghost-label">Zobrazit všechny hotely ({hotelyDestinace.length})</span>
               </button>
             </div>
@@ -830,3 +855,4 @@ const pageDescription =
 {kind === 'destinace' && <script is:inline src="js/weather-live.js?v=2"></script>}
 {(kind === 'destinace' || kind === 'oblast' || kind === 'hotel') && <script is:inline src="js/dest-collapse.js?v=1"></script>}
 {(hotelyDestinace.length > VIDITELNYCH_HOTELU || oblasti.length > VIDITELNYCH_HOTELU) && <script is:inline src="js/dest-hotel-toggle.js?v=2"></script>}
+{(zajezdyFiltr.length > 0 || (oblasti.length === 0 && primeFiltr.length > 0)) && <script is:inline src="js/hotely-filter.js?v=8"></script>}

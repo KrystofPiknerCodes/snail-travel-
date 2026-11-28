@@ -2819,6 +2819,38 @@ body.page-light .site-header .hact-phone-num:hover { color: var(--gold-deep); }
 .hf-tag[aria-pressed="true"] { color: var(--gold-deep); border-color: var(--gold); background: var(--white); }
 .hf-tag:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
 
+/* Tlačítko „Filtr“ na destinaci/oblasti — filtry se ukážou až po kliknutí */
+.hf-panel[hidden], .hf-bar[hidden], .hf-notes[hidden] { display: none; }
+.hf-open-row { display: flex; justify-content: center; margin-bottom: 18px; }
+.hf-open {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: inherit; font-size: 16px; font-weight: 500; letter-spacing: .04em; color: var(--ink);
+  background: var(--white); border: 1px solid var(--gold); border-radius: 100px;
+  padding: 10px 24px; min-height: 46px; cursor: pointer;
+  transition: background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.hf-open svg { color: var(--gold-deep); }
+.hf-open:hover { box-shadow: 0 6px 18px -8px rgba(146, 114, 51, .35); }
+.hf-open[aria-expanded="true"], .hf-open.is-active { background: var(--gold-deep); border-color: var(--gold-deep); color: #fff; }
+.hf-open[aria-expanded="true"] svg, .hf-open.is-active svg { color: #fff; }
+.hf-open:focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+.hf-destinace .hf-panel, .hf-oblast .hf-panel { padding-top: 4px; }
+
+/* Upozornění destinace k filtru (pole filtr_poznamky) */
+.hf-opt-warn { flex-basis: 100%; margin: 2px 0 0 32px; font-size: 14px; line-height: 1.4; color: #8a5a17; white-space: normal; }
+.hf-opt { flex-wrap: wrap; }
+.hf-notes { max-width: 760px; margin: 18px auto 0; padding: 12px 18px; border-radius: 10px; background: #fbf3e2; border: 1px solid var(--gold-soft); color: #6b4a14; font-size: 16px; }
+.hf-notes p { margin: 0; } .hf-notes p + p { margin-top: 6px; }
+.hf-notes p::before { content: 'ⓘ '; color: var(--gold-deep); }
+.hf-tag:disabled { opacity: .45; cursor: default; }
+.hf-tag:disabled:hover { background: transparent; border-color: transparent; color: var(--ink-soft); }
+
+/* Při filtrování na destinaci schovat „Zobrazit všechny hotely“ (vše je odkryté) */
+.hf-grid.is-filtering ~ .country-grid-cta { display: none; }
+/* Skrytí filtrem má přednost před odkrytím sbalených (.is-filtering li.is-more) */
+.country-grid.hf-grid > li[hidden] { display: none !important; }
+
+
 /* Pruh výsledků */
 .hf-sort select {
   font: inherit; font-size: 16px; color: var(--ink);

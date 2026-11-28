@@ -1,0 +1,213 @@
+---
+// Filtr hotelů — jedna komponenta pro /hotely, destinaci (sekce Zájezdy) i oblast
+// (seznam hotelů). Logika v public/js/hotely-filter.js (data-* na kartách, viz
+// lib/hotelFiltr.ts). Kristýnino zadání 28. 11. 2026: cena, stravování,
+// kategorie hotelu, typ dovolené + adults only / rodiny / golf / wellness / vily,
+// a u destinace upozornění, když něco není obvyklé (pole `filtr_poznamky`).
+//
+// kontext:
+//  - 'hotely'    → vyhledávání, Destinace, Řetězec, řazení a Seznam/Mapa; filtr vždy vidět
+//  - 'destinace' → Oblast (když je víc oblastí); filtr schovaný za tlačítkem „Filtr"
+//  - 'oblast'    → jen hotelové filtry; schovaný za tlačítkem „Filtr"
+// (Krystof: „jen tlačítko Filtr, filtry se zobrazí až po kliknutí")
+import Ikona from './Ikona.astro';
+import { cenovaKategorie, VSECHNY_KATEGORIE } from '../lib/cena';
+import { ODZNAKY, ODZNAKY_SLUGY, STRAVA_LABEL, STRAVA_SLUGY } from '../lib/odznaky';
+import { norm, RYCHLE_ODZNAKY, type FiltrPolozka } from '../lib/hotelFiltr';
+
+export interface Props {
+  items: FiltrPolozka[];
+  kontext: 'hotely' | 'destinace' | 'oblast';
+  poznamky?: Array<{ filtr: string; hodnota: string; text: string }>;
+}
+
+const { items, kontext, poznamky = [] } = Astro.props;
+const naHotelech = kontext === 'hotely';
+
+const pocetText = (n: number) => `${n} ${n === 1 ? 'hotel' : n >= 2 && n <= 4 ? 'hotely' : 'hotelů'}`;
+const ma = (f: (i: FiltrPolozka) => boolean) => items.some(f);
+const poznamka = (filtr: string, hodnota: string) =>
+  poznamky.find((p) => p.filtr === filtr && p.hodnota === hodnota)?.text;
+
+const pocty = (klic: (i: FiltrPolozka) => string | undefined) => {
+  const m = new Map<string, number>();
+  items.forEach((i) => { const k = klic(i); if (k) m.set(k, (m.get(k) ?? 0) + 1); });
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'cs'));
+};
+const zemeList = naHotelech ? pocty((i) => i.zeme) : [];
+const oblastList = kontext === 'destinace' ? pocty((i) => i.oblast) : [];
+const retezce = naHotelech
+  ? [...new Set(items.map((i) => i.hotel.data.retezec).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'cs'))
+  : [];
+const hasNezavisle = items.some((i) => !i.hotel.data.retezec);
+const hvezdyList = [3, 4, 5].filter((n) => ma((i) => i.hotel.data.hvezdy === n));
+const stravaMa = (s: string) => ma((i) => (i.hotel.data.strava as string[]).includes(s));
+const cenaMa = (u: number) => ma((i) => i.hotel.data.cena_od != null && cenovaKategorie(i.hotel.data.cena_od).uroven === u);
+const odznakMa = (s: string) => ma((i) => (i.hotel.data.odznaky as string[]).includes(s));
+// Typ dovolené = ostatní odznáčky (bez rychlých kapslí), jen ty, které nějaký hotel má.
+const typList = ODZNAKY_SLUGY.filter((s) => !(RYCHLE_ODZNAKY as readonly string[]).includes(s) && odznakMa(s));
+const typZajezdu = typList.filter((s) => ODZNAKY[s].skupina === 'B');
+const typHotelu = typList.filter((s) => ODZNAKY[s].skupina === 'A');
+---
+
+<form class:list={['hf', `hf-${kontext}`]} id="hfForm" role="search" aria-label="Filtr hotelů" novalidate data-kontext={kontext}>
+  {naHotelech && (
+    <div class="dest-search hf-search">
+      <Ikona name="magnifier" size={22} class="dest-search-icon" />
+      <label for="hfQ" class="hf-sr">Hledat hotel podle názvu</label>
+      <input type="search" id="hfQ" name="q" placeholder="Hledat hotel — např. Savoy, Belmond, Calheta…" autocomplete="off" spellcheck="false" />
+      <button type="button" class="dest-search-clear" id="hfQClear" aria-label="Vymazat">×</button>
+    </div>
+  )}
+
+  {!naHotelech && (
+    <div class="hf-open-row">
+      <button type="button" class="hf-open" id="hfOpen" aria-expanded="false" aria-controls="hfPanel">
+        <Ikona name="sliders" size={18} />
+        <span>Filtr</span>
+        <span class="hf-open-n" id="hfOpenN"></span>
+      </button>
+    </div>
+  )}
+
+  <div class="hf-panel" id="hfPanel" hidden={!naHotelech}>
+    <div class="hf-dds">
+      {zemeList.length > 1 && (
+        <details class="hf-dd" data-group="zeme" data-label="Destinace">
+          <summary class="hf-dd-btn"><span class="hf-dd-text">Destinace</span></summary>
+          <div class="hf-dd-panel" role="group" aria-label="Destinace">
+            {zemeList.map(([z, n]) => (
+              <button type="button" class="hf-chip hf-opt" data-group="zeme" data-value={norm(z)} data-short={z} aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{z}</span><span class="hf-opt-n">{n}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {oblastList.length > 1 && (
+        <details class="hf-dd" data-group="oblast" data-label="Oblast">
+          <summary class="hf-dd-btn"><span class="hf-dd-text">Oblast</span></summary>
+          <div class="hf-dd-panel" role="group" aria-label="Oblast">
+            {oblastList.map(([o, n]) => (
+              <button type="button" class="hf-chip hf-opt" data-group="oblast" data-value={norm(o)} data-short={o} aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{o}</span><span class="hf-opt-n">{n}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <details class="hf-dd" data-group="cena" data-label="Cena">
+        <summary class="hf-dd-btn"><span class="hf-dd-text">Cena</span></summary>
+        <div class="hf-dd-panel" role="group" aria-label="Cena za noc">
+          <p class="hf-dd-note">Orientační cena za noc</p>
+          {VSECHNY_KATEGORIE.map((k) => {
+            const pz = poznamka('cena', String(k.uroven));
+            return (
+              <button type="button" class="hf-chip hf-opt" data-group="cena" data-value={String(k.uroven)} data-short={k.symbol} data-note={pz} aria-pressed="false" disabled={!cenaMa(k.uroven)} aria-label={`${k.symbol} — ${k.popis}`}>
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text hf-opt-price">{k.symbol}</span><span class="hf-opt-n">{k.popis}</span>
+                {pz && <span class="hf-opt-warn">ⓘ {pz}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </details>
+
+      <details class="hf-dd" data-group="strava" data-label="Stravování">
+        <summary class="hf-dd-btn"><span class="hf-dd-text">Stravování</span></summary>
+        <div class="hf-dd-panel" role="group" aria-label="Stravování">
+          <p class="hf-dd-note">Co hotel nabízí</p>
+          {STRAVA_SLUGY.map((s) => {
+            const pz = poznamka('strava', s);
+            return (
+              <button type="button" class="hf-chip hf-opt" data-group="strava" data-value={s} data-short={STRAVA_LABEL[s]} data-note={pz} aria-pressed="false" disabled={!stravaMa(s)}>
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{STRAVA_LABEL[s]}</span>
+                {pz && <span class="hf-opt-warn">ⓘ {pz}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </details>
+
+      {hvezdyList.length > 0 && (
+        <details class="hf-dd" data-group="hvezdy" data-label="Hvězdy">
+          <summary class="hf-dd-btn"><span class="hf-dd-text">Hvězdy</span></summary>
+          <div class="hf-dd-panel" role="group" aria-label="Kategorie hotelu">
+            {hvezdyList.map((n) => {
+              const pz = poznamka('hvezdy', String(n));
+              return (
+                <button type="button" class="hf-chip hf-opt" data-group="hvezdy" data-value={String(n)} data-short={`${n}★`} data-note={pz} aria-pressed="false" aria-label={`${n} hvězdy`}>
+                  <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text hf-opt-stars">{'★'.repeat(n)}</span>
+                  {pz && <span class="hf-opt-warn">ⓘ {pz}</span>}
+                </button>
+              );
+            })}
+          </div>
+        </details>
+      )}
+
+      {typList.length > 0 && (
+        <details class="hf-dd" data-group="odznaky" data-label="Typ dovolené" data-dd-subset={typList.join(' ')}>
+          <summary class="hf-dd-btn"><span class="hf-dd-text">Typ dovolené</span></summary>
+          <div class="hf-dd-panel" role="group" aria-label="Typ dovolené">
+            {typZajezdu.length > 0 && <p class="hf-dd-note">Typ zájezdu</p>}
+            {typZajezdu.map((s) => (
+              <button type="button" class="hf-chip hf-opt" data-group="odznaky" data-value={s} data-short={ODZNAKY[s].label} data-note={poznamka('odznaky', s)} aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{ODZNAKY[s].label}</span>
+              </button>
+            ))}
+            {typHotelu.length > 0 && <p class="hf-dd-note">Typ hotelu</p>}
+            {typHotelu.map((s) => (
+              <button type="button" class="hf-chip hf-opt" data-group="odznaky" data-value={s} data-short={ODZNAKY[s].label} data-note={poznamka('odznaky', s)} aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{ODZNAKY[s].label}</span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {naHotelech && retezce.length > 0 && (
+        <details class="hf-dd" data-group="retezec" data-label="Řetězec">
+          <summary class="hf-dd-btn"><span class="hf-dd-text">Řetězec</span></summary>
+          <div class="hf-dd-panel" role="group" aria-label="Hotelový řetězec">
+            {retezce.map((r) => (
+              <button type="button" class="hf-chip hf-opt" data-group="retezec" data-value={norm(r)} data-short={r} aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{r}</span>
+              </button>
+            ))}
+            {hasNezavisle && (
+              <button type="button" class="hf-chip hf-opt" data-group="retezec" data-value="_nezavisle" data-short="Nezávislé" aria-pressed="false">
+                <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">Nezávislé hotely</span>
+              </button>
+            )}
+          </div>
+        </details>
+      )}
+    </div>
+
+    <div class="hf-tags" role="group" aria-label="Rychlý výběr">
+      {RYCHLE_ODZNAKY.map((s) => (
+        <button type="button" class="hf-chip hf-tag" data-group="odznaky" data-value={s} data-note={poznamka('odznaky', s)} aria-pressed="false" disabled={!odznakMa(s)} data-kubai-trigger>
+          <Ikona name={ODZNAKY[s].ikona} size={18} />
+          <span>{ODZNAKY[s].label}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="hf-notes" id="hfNotes" role="note" hidden></div>
+
+  <div class="hf-bar" hidden={!naHotelech} id="hfBar">
+    <div class="hf-bar-left">
+      <p class="hf-count" id="hfCount" aria-live="polite" role="status">Nalezeno {pocetText(items.length)}</p>
+      <button type="reset" class="hf-reset" id="hfReset">Zrušit filtry</button>
+    </div>
+    <slot name="bar-right" />
+  </div>
+
+  <div class="hf-empty" id="hfEmpty" hidden>
+    <p>Žádný hotel neodpovídá vybraným filtrům.</p>
+    <button type="button" class="btn btn-ghost" id="hfEmptyReset">Zrušit filtry</button>
+  </div>
+</form>

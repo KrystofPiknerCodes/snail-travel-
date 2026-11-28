@@ -194,6 +194,23 @@ const destinaceCollection = defineCollection({
     // Co na stránce ještě chybí doplnit od klienta — vykreslí se jako
     // viditelné "⚠ Doplnit od klienta" bloky / poznámka pod sekcemi.
     chybi: z.array(z.string()).default([]),
+
+    // Upozornění k filtru hotelů pro tuhle destinaci (Kristýna, 28. 11. 2026):
+    // „v Thajsku je all inclusive spíš výjimka" apod. — aby klienti neměli
+    // představu, že všude funguje všechno stejně. Vyplňuje klient v adminu,
+    // nefabrikovat. `filtr` = skupina filtru, `hodnota` = možnost v ní (slug,
+    // např. strava / all-inclusive), `text` = krátká věta. Ukáže se u té
+    // možnosti v okénku filtru a nad výsledky, když ji klient zaškrtne.
+    // Platí pro destinaci i její oblasti (oblast ji dědí od nadřazené destinace).
+    filtr_poznamky: z
+      .array(
+        z.object({
+          filtr: z.enum(['strava', 'cena', 'hvezdy', 'odznaky']),
+          hodnota: z.string(),
+          text: z.string(),
+        })
+      )
+      .default([]),
   }),
 });
 
