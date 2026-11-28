@@ -103,6 +103,7 @@
           activeLinks.forEach(function (link) {
             link.classList.toggle('is-active', link.dataset.target === id);
           });
+          syncHash(id);
         });
       },
       { rootMargin: '-' + topMargin + 'px 0px -65% 0px', threshold: 0 }
@@ -111,6 +112,49 @@
       var section = document.getElementById(link.dataset.target);
       if (section) spy.observe(section);
     });
+  }
+
+  // 3) Sekce Zájezdy má vlastní adresu: při doscrollování na ni se do URL
+  // doplní #zajezdy (a při odjetí jinam zase zmizí), aby šla zkopírovat a
+  // poslat v mailingu — Krystof, 28. 11. 2026. replaceState, ne pushState:
+  // scrollování nemá plnit historii tlačítka Zpět.
+  var HASH_SEKCE = ['zajezdy'];
+  var drzet = false; // true během dorovnávání po příchodu z odkazu s kotvou (bod 4)
+  // Kotvu mažeme až poté, co člověk sám pohne stránkou — jinak by ji
+  // smazalo dorovnávání při načítání (a odkaz z mailu by o ni přišel).
+  var interakce = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { interakce = true; drzet = false; }, { once: true, passive: true });
+  });
+  function syncHash(id) {
+    if (!history.replaceState || drzet) return;
+    var want = HASH_SEKCE.indexOf(id) !== -1 ? '#' + id : '';
+    var cur = location.hash;
+    if (want === cur) return;
+    // Jinou kotvu (např. z kliknutí na rozcestník) neruš — mažeme jen tu svou.
+    if (!want && (!interakce || HASH_SEKCE.indexOf(cur.slice(1)) === -1)) return;
+    history.replaceState(null, '', location.pathname + location.search + want);
+  }
+
+  // 4) Příchod z odkazu s kotvou (např. mail → …/madeira/#zajezdy): prohlížeč
+  // skočí na sekci hned, ale pak se stránka ještě dorovná (webfonty, obrázky,
+  // výška hlavičky) a sekce by uhnula. Proto po načtení dorovnat ještě jednou.
+  var cil = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (cil && !cil.hidden) {
+    var naCil = function () {
+      var top = cil.getBoundingClientRect().top + window.scrollY - (tocBottom() + 16);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    };
+    // Stránka nad sekcí ještě roste (líně načítané obrázky, reference,
+    // počasí…), takže sekci držíme na místě, dokud se výška dokumentu mění —
+    // do 2,5 s po načtení a jen dokud uživatel sám nezačne scrollovat/klikat.
+    drzet = true;
+    window.addEventListener('load', function () { setTimeout(function () { drzet = false; }, 2500); });
+    var hlidej = function () { if (drzet) naCil(); };
+    naCil();
+    window.addEventListener('load', hlidej);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(hlidej);
+    if ('ResizeObserver' in window) new ResizeObserver(hlidej).observe(document.body);
   }
 
   rebuildSpy();
