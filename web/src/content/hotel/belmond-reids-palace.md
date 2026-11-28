@@ -22,7 +22,9 @@ galerie:
 poloha:
   lat: 32.6406140
   lng: -16.9239058
-strava: snidane
+# Stravování: strava = co hotel nabízí (zatím známe jen stravu v ceně, zbytek doplní klient v adminu)
+strava: [snidane]
+strava_v_cene: snidane
 # řetězec doplněn z veřejných informací (listopad 2026), k ověření klientem
 retezec: Belmond
 ---

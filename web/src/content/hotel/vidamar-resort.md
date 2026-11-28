@@ -21,7 +21,9 @@ galerie:
 poloha:
   lat: 32.6377884
   lng: -16.9283691
-strava: polopenze
+# Stravování: strava = co hotel nabízí (zatím známe jen stravu v ceně, zbytek doplní klient v adminu)
+strava: [polopenze]
+strava_v_cene: polopenze
 # řetězec doplněn z veřejných informací (listopad 2026), k ověření klientem
 retezec: Vidamar Resorts
 ---

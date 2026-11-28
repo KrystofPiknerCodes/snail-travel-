@@ -21,7 +21,9 @@ galerie:
 poloha:
   lat: 32.7222046
   lng: -16.8153285
-strava: snidane
+# Stravování: strava = co hotel nabízí (zatím známe jen stravu v ceně, zbytek doplní klient v adminu)
+strava: [snidane]
+strava_v_cene: snidane
 # řetězec doplněn z veřejných informací (listopad 2026), k ověření klientem
 retezec: PortoBay
 odznaky: [golf]

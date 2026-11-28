@@ -37,7 +37,10 @@ const zemeList = [...zemeMap.entries()];
 const retezce = [...new Set(items.map((i) => i.hotel.data.retezec).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'cs'));
 const hasNezavisle = items.some((i) => !i.hotel.data.retezec);
 const hvezdyList = [3, 4, 5].filter((n) => items.some((i) => i.hotel.data.hvezdy === n));
-const stravaList = STRAVA_SLUGY.filter((s) => items.some((i) => i.hotel.data.strava === s));
+// Strava = co hotel NABÍZÍ (pole `strava`), ne jen co je v ceně. V okénku vždy
+// všechny 4 možnosti; ty, které zatím žádný hotel nemá, jsou zašedlé (jako u Ceny).
+const stravaMa = (s: string) => items.some((i) => (i.hotel.data.strava as string[]).includes(s));
+const stravaList = STRAVA_SLUGY.filter(stravaMa);
 const urovneCen = items.map((i) => (i.hotel.data.cena_od != null ? cenovaKategorie(i.hotel.data.cena_od).uroven : 0));
 const cenyList = VSECHNY_KATEGORIE.filter((k) => urovneCen.includes(k.uroven));
 // Hotely s polohou -> špendlíky na mapě (data pro skript na konci souboru).
@@ -129,8 +132,9 @@ const zamereniList = odznakyList.filter((s) => s !== 'all-inclusive');
               <details class="hf-dd" data-group="strava" data-label="Strava">
                 <summary class="hf-dd-btn"><span class="hf-dd-text">Strava</span></summary>
                 <div class="hf-dd-panel" role="group" aria-label="Strava">
-                  {stravaList.map((s) => (
-                    <button type="button" class="hf-chip hf-opt" data-group="strava" data-value={s} data-short={STRAVA_LABEL[s]} aria-pressed="false">
+                  <p class="hf-dd-note">Co hotel nabízí</p>
+                  {STRAVA_SLUGY.map((s) => (
+                    <button type="button" class="hf-chip hf-opt" data-group="strava" data-value={s} data-short={STRAVA_LABEL[s]} aria-pressed="false" disabled={!stravaMa(s)}>
                       <span class="hf-check" aria-hidden="true"></span><span class="hf-opt-text">{STRAVA_LABEL[s]}</span>
                     </button>
                   ))}
@@ -212,7 +216,7 @@ const zamereniList = odznakyList.filter((s) => s !== 'all-inclusive');
               'data-zeme': norm(i.zeme),
               'data-hvezdy': String(i.hotel.data.hvezdy ?? ''),
               'data-retezec': norm(i.hotel.data.retezec ?? ''),
-              'data-strava': i.hotel.data.strava ?? '',
+              'data-strava': i.hotel.data.strava.join(' '),
               'data-odznaky': i.hotel.data.odznaky.join(' '),
             }}
           />
@@ -227,7 +231,7 @@ const zamereniList = odznakyList.filter((s) => s !== 'all-inclusive');
   </section>
 </Base>
 
-<script is:inline src="js/hotely-filter.js?v=6"></script>
+<script is:inline src="js/hotely-filter.js?v=7"></script>
 
 <script>
   // Mapa hotelů (Leaflet z npm, dynamický import, dlaždice OSM — stejně jako

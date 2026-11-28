@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piktogramy odznáčků hotelů — Snail Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#BD9A45;--gold-deep:#927233;--gold-soft:#D8BE7E;--cream:#FAF8F3;--cream-2:#F3EEE4;--ink:#211E18;--ink-soft:#6A6457;--line:#E6DECF}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 28px 80px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:40px;margin:0 0 10px}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:26px;margin:52px 0 6px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 10px}
+.lead{color:var(--ink-soft);max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 16px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.ring{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ring.fill{background:var(--gold);color:#fff}
+.ring.outline{border:1.5px solid var(--gold);color:var(--gold-deep)}
+.label{font-weight:600;font-size:16px}
+.meta{font-size:13px;color:var(--ink-soft)} .meta em{color:#b4541f;font-style:normal}
+.used{font-size:13px;color:var(--gold-deep)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--cream-2);padding:1px 5px;border-radius:4px}
+.ki-line *{vector-effect:non-scaling-stroke}
+.note{margin-top:48px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px}
+.note h3{margin:0 0 10px;font-size:17px} .note ul{margin:0;padding-left:0;list-style:none} .note li{display:flex;align-items:center;gap:10px;padding:4px 0}
+.mini{color:var(--gold-deep);display:inline-flex}
+</style></head><body><div class="wrap">
+<p class="kicker">Snail Travel · interní přehled</p>
+<h1>Piktogramy odznáčků hotelů</h1>
+<p class="lead">Všech 23 odznáčků, které hotel může mít (detail hotelu „Tento hotel nabízí“ a filtr Zaměření na stránce Hotely). Ikony jsou z naší tenké linkové sady (<code>web/src/ikony/linka.js</code>), definice odznáčků v <code>web/src/lib/odznaky.ts</code>. Vygenerováno 28. 11. 2026.</p>
+
+<h2>Info o hotelu</h2>
+<p class="lead">Plný zlatý kroužek.</p>
+<div class="grid"><div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="g"><path d="M5 5h14L12 13z" fill="currentColor" fill-opacity="0.14"/><path d="M12 13v6.5 M8.5 20.5h7 M13.6 8.2 L17.4 3"/><circle cx="15.6" cy="5.6" r="1.2"/></g></g></svg></span>
+    <span class="label">All inclusive</span>
+    <span class="meta">ikona <code>cocktail</code></span>
+    <span class="used">Používá: Calheta Beach</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="d"><path d="M12 3.5c3.8 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.2-6.4 6-11z" fill="currentColor" fill-opacity="0.14"/><path d="M9.4 15a2.7 2.7 0 0 0 2.3 2.6"/></g></g></svg></span>
+    <span class="label">Wellness</span>
+    <span class="meta">ikona <code>droplet</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="u"><path d="M3.5 11a8.5 8.5 0 0 1 17 0 Q18.4 9.6 16.25 11 Q14.1 9.6 12 11 Q9.9 9.6 7.75 11 Q5.6 9.6 3.5 11z" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v8.5"/></g>
+     <path d="M6 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0"/></g></svg></span>
+    <span class="label">Plážové hotely</span>
+    <span class="meta">ikona <code>beach-umbrella</code> · <em>sdílená</em></span>
+    <span class="used">Používá: Calheta Beach</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="s"><path d="M5.5 11V8.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11"/><path d="M3.5 12.5a1.5 1.5 0 0 1 3 0v1h11v-1a1.5 1.5 0 0 1 3 0v4.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity="0.14"/></g><path d="M6 18v1.8 M18 18v1.8"/></g></svg></span>
+    <span class="label">Pouze pro dospělé</span>
+    <span class="meta">ikona <code>sofa</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.14"/><g data-n="r"><path d="M12 2.8v2 M12 19.2v2 M2.8 12h2 M19.2 12h2 M5.5 5.5l1.4 1.4 M17.1 17.1l1.4 1.4 M5.5 18.5l1.4-1.4 M17.1 6.9l1.4-1.4"/></g></g></svg></span>
+    <span class="label">EKO hotely</span>
+    <span class="meta">ikona <code>sun</code></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 L12 4 L20.5 9 Z" fill="currentColor" fill-opacity="0.14"/><g data-n="c"><path d="M6.5 11v6 M10 11v6 M14 11v6 M17.5 11v6"/></g><path d="M3.5 19.5h17"/></g></svg></span>
+    <span class="label">WOW hotely</span>
+    <span class="meta">ikona <code>landmark</code></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5 Q12 14.5 20.5 19.5z" fill="currentColor" fill-opacity="0.14"/><path d="M3 21.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/>
+     <g data-n="t"><path d="M12.5 17.2 C12.5 13.5 11.6 10.4 10 8"/><path d="M10 8 C8 6.6 5.8 7 4.8 8.6 M10 8 C10.2 5.8 8.8 4.2 7 3.8 M10 8 C12 6 14.6 6.2 16 7.6 M10 8 C12.4 8.6 13.8 10.4 13.9 12.2"/></g></g></svg></span>
+    <span class="label">Cestování s dětmi</span>
+    <span class="meta">ikona <code>island</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="d"><path d="M12 3.5c3.8 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.2-6.4 6-11z" fill="currentColor" fill-opacity="0.14"/><path d="M9.4 15a2.7 2.7 0 0 0 2.3 2.6"/></g></g></svg></span>
+    <span class="label">Ayurvéda</span>
+    <span class="meta">ikona <code>droplet</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="u"><path d="M3.5 11a8.5 8.5 0 0 1 17 0 Q18.4 9.6 16.25 11 Q14.1 9.6 12 11 Q9.9 9.6 7.75 11 Q5.6 9.6 3.5 11z" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v8.5"/></g>
+     <path d="M6 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0"/></g></svg></span>
+    <span class="label">Barefoot</span>
+    <span class="meta">ikona <code>beach-umbrella</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="currentColor" fill-opacity="0.14"/><path d="M10.5 20.5V17h3v3.5"/>
+     <rect data-n="w0" x="7.9" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w1" x="13.1" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w2" x="7.9" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w3" x="13.1" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w4" x="7.9" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w5" x="13.1" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/></g></svg></span>
+    <span class="label">Ledové hotely</span>
+    <span class="meta">ikona <code>hotel</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring fill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="currentColor" fill-opacity="0.14"/><path d="M10.5 20.5V17h3v3.5"/>
+     <rect data-n="w0" x="7.9" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w1" x="13.1" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w2" x="7.9" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w3" x="13.1" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w4" x="7.9" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w5" x="13.1" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/></g></svg></span>
+    <span class="label">Pronájmy vil</span>
+    <span class="meta">ikona <code>hotel</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div></div>
+
+<h2>Typ zájezdu</h2>
+<p class="lead">Obrysový kroužek.</p>
+<div class="grid"><div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="l"><rect x="6" y="7" width="12" height="13" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2 M10 10.5v6 M14 10.5v6 M8.5 20v1 M15.5 20v1"/></g></g></svg></span>
+    <span class="label">Eurovíkend</span>
+    <span class="meta">ikona <code>luggage</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5 Q12 14.5 20.5 19.5z" fill="currentColor" fill-opacity="0.14"/><path d="M3 21.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/>
+     <g data-n="t"><path d="M12.5 17.2 C12.5 13.5 11.6 10.4 10 8"/><path d="M10 8 C8 6.6 5.8 7 4.8 8.6 M10 8 C10.2 5.8 8.8 4.2 7 3.8 M10 8 C12 6 14.6 6.2 16 7.6 M10 8 C12.4 8.6 13.8 10.4 13.9 12.2"/></g></g></svg></span>
+    <span class="label">Exotický zájezd</span>
+    <span class="meta">ikona <code>island</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="b"><path d="M8.6 10.5 L10.1 8 H14.2 L16 10.5 Z" fill="currentColor" fill-opacity="0.14"/><path d="M5.6 16.5H4V13a2 2 0 0 1 1.4-1.9l2.1-.6 1.8-3.1A2 2 0 0 1 11 6.5h3.4a2 2 0 0 1 1.6.8l2.4 3.2 1.3.4A2 2 0 0 1 21 12.8v3.7h-2.1 M9.4 16.5h5.7"/></g>
+     <circle cx="7.5" cy="16.5" r="1.9"/><circle cx="17" cy="16.5" r="1.9"/></g></svg></span>
+    <span class="label">Fly & Drive</span>
+    <span class="meta">ikona <code>car</code></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19.6V3.5"/><g data-n="fl"><path d="M9 3.8 L17 6.8 L9 9.8z" fill="currentColor" fill-opacity="0.14"/></g><ellipse cx="9" cy="19.8" rx="4" ry="1.1"/><circle data-n="b" cx="17" cy="18.6" r="1.2"/></g></svg></span>
+    <span class="label">Golfový zájezd</span>
+    <span class="meta">ikona <code>golf-flag</code></span>
+    <span class="used">Používá: Portobay Serra Golf</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><g data-n="n"><path d="M15.2 8.8 L13.2 13.2 L8.8 15.2 L10.8 10.8 Z"/></g></g></svg></span>
+    <span class="label">Luxusní plavby</span>
+    <span class="meta">ikona <code>compass</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="l"><rect x="6" y="7" width="12" height="13" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2 M10 10.5v6 M14 10.5v6 M8.5 20v1 M15.5 20v1"/></g></g></svg></span>
+    <span class="label">Luxusní vlaky</span>
+    <span class="meta">ikona <code>luggage</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="d"><path d="M7 12h10 M2.5 10.5v3 M21.5 10.5v3"/><rect x="4" y="8" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.14"/><rect x="17" y="8" width="3" height="8" rx="1" fill="currentColor" fill-opacity="0.14"/></g></g></svg></span>
+    <span class="label">Lyžování</span>
+    <span class="meta">ikona <code>dumbbell</code></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5 Q12 14.5 20.5 19.5z" fill="currentColor" fill-opacity="0.14"/><path d="M3 21.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/>
+     <g data-n="t"><path d="M12.5 17.2 C12.5 13.5 11.6 10.4 10 8"/><path d="M10 8 C8 6.6 5.8 7 4.8 8.6 M10 8 C10.2 5.8 8.8 4.2 7 3.8 M10 8 C12 6 14.6 6.2 16 7.6 M10 8 C12.4 8.6 13.8 10.4 13.9 12.2"/></g></g></svg></span>
+    <span class="label">Pobytový zájezd</span>
+    <span class="meta">ikona <code>island</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><g data-n="n"><path d="M15.2 8.8 L13.2 13.2 L8.8 15.2 L10.8 10.8 Z"/></g></g></svg></span>
+    <span class="label">Poznávací okruhy</span>
+    <span class="meta">ikona <code>compass</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse data-n="s" cx="12" cy="21" rx="3.2" ry="0.9"/>
+     <g data-n="p"><path d="M12 19c-3.8-4.2-6.5-7.4-6.5-10.3a6.5 6.5 0 0 1 13 0c0 2.9-2.7 6.1-6.5 10.3z" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="8.7" r="2.4"/></g></g></svg></span>
+    <span class="label">Safari</span>
+    <span class="meta">ikona <code>map-pin</code></span>
+    <span class="used">Používá: Belmond Eagle Island Camp, Little Mombo Camp, Nxabega Okavango Tented Camp, Sadibe Okavango Safari Lodge, Savute Under Canvas, Xaranna Okavango Tented Camp, Xudum Okavango Delta Lodge</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="p"><path d="M20.5 3.5 L3.5 10.6 L10.2 13.8 L13.4 20.5 Z" fill="currentColor" fill-opacity="0.14"/><path d="M20.5 3.5 L10.2 13.8"/></g></g></svg></span>
+    <span class="label">Stop Over</span>
+    <span class="meta">ikona <code>plane</code></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div>
+<div class="card">
+    <span class="ring outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="s"><path d="M5.5 11V8.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11"/><path d="M3.5 12.5a1.5 1.5 0 0 1 3 0v1h11v-1a1.5 1.5 0 0 1 3 0v4.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity="0.14"/></g><path d="M6 18v1.8 M18 18v1.8"/></g></svg></span>
+    <span class="label">Zájezd pro seniory</span>
+    <span class="meta">ikona <code>sofa</code> · <em>sdílená</em></span>
+    <span class="used">Zatím žádný hotel</span>
+  </div></div>
+
+<div class="note"><h3>Ikony použité víckrát (pro tyhle odznáčky zatím nemáme vlastní piktogram)</h3><ul><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="d"><path d="M12 3.5c3.8 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.2-6.4 6-11z" fill="currentColor" fill-opacity="0.14"/><path d="M9.4 15a2.7 2.7 0 0 0 2.3 2.6"/></g></g></svg></span><code>droplet</code> — Wellness, Ayurvéda</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="u"><path d="M3.5 11a8.5 8.5 0 0 1 17 0 Q18.4 9.6 16.25 11 Q14.1 9.6 12 11 Q9.9 9.6 7.75 11 Q5.6 9.6 3.5 11z" fill="currentColor" fill-opacity="0.14"/><path d="M12 11v8.5"/></g>
+     <path d="M6 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0"/></g></svg></span><code>beach-umbrella</code> — Plážové hotely, Barefoot</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="s"><path d="M5.5 11V8.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V11"/><path d="M3.5 12.5a1.5 1.5 0 0 1 3 0v1h11v-1a1.5 1.5 0 0 1 3 0v4.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="currentColor" fill-opacity="0.14"/></g><path d="M6 18v1.8 M18 18v1.8"/></g></svg></span><code>sofa</code> — Pouze pro dospělé, Zájezd pro seniory</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5 Q12 14.5 20.5 19.5z" fill="currentColor" fill-opacity="0.14"/><path d="M3 21.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/>
+     <g data-n="t"><path d="M12.5 17.2 C12.5 13.5 11.6 10.4 10 8"/><path d="M10 8 C8 6.6 5.8 7 4.8 8.6 M10 8 C10.2 5.8 8.8 4.2 7 3.8 M10 8 C12 6 14.6 6.2 16 7.6 M10 8 C12.4 8.6 13.8 10.4 13.9 12.2"/></g></g></svg></span><code>island</code> — Cestování s dětmi, Exotický zájezd, Pobytový zájezd</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g data-n="l"><rect x="6" y="7" width="12" height="13" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2 M10 10.5v6 M14 10.5v6 M8.5 20v1 M15.5 20v1"/></g></g></svg></span><code>luggage</code> — Eurovíkend, Luxusní vlaky</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="currentColor" fill-opacity="0.14"/><path d="M10.5 20.5V17h3v3.5"/>
+     <rect data-n="w0" x="7.9" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w1" x="13.1" y="6.1" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w2" x="7.9" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w3" x="13.1" y="9.7" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w4" x="7.9" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/><rect data-n="w5" x="13.1" y="13.3" width="2.6" height="2" rx="0.4" fill="currentColor" fill-opacity="0"/></g></svg></span><code>hotel</code> — Ledové hotely, Pronájmy vil</li><li><span class="mini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" class="ki-line" overflow="visible" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><g data-n="n"><path d="M15.2 8.8 L13.2 13.2 L8.8 15.2 L10.8 10.8 Z"/></g></g></svg></span><code>compass</code> — Luxusní plavby, Poznávací okruhy</li></ul></div>
+</div></body></html>

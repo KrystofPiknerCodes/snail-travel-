@@ -21,5 +21,7 @@ galerie:
 poloha:
   lat: 32.7495336
   lng: -17.0244953
-strava: snidane
+# Stravování: strava = co hotel nabízí (zatím známe jen stravu v ceně, zbytek doplní klient v adminu)
+strava: [snidane]
+strava_v_cene: snidane
 ---

@@ -89,7 +89,9 @@ nas_nazor: >
   Doporučuji všem milovníkům slunění, vodních sportů a koupání ve vyhřáté
   vodě Atlantiku, vzhledem k uměle vybudované laguně. Hotel svým komfortem
   a kvalitou služeb uspokojí i ty nejnáročnější z vás.
-strava: all-inclusive
+# Stravování: strava = co hotel nabízí (zatím známe jen stravu v ceně, zbytek doplní klient v adminu)
+strava: [all-inclusive]
+strava_v_cene: all-inclusive
 # řetězec doplněn z veřejných informací (listopad 2026), k ověření klientem
 retezec: Savoy Signature
 odznaky: [all-inclusive, plazove]

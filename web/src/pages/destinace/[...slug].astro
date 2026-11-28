@@ -15,7 +15,7 @@ import MapaMista from '../../components/MapaMista.astro';
 import CenaTag from '../../components/CenaTag.astro';
 import PhotoSwiper from '../../components/PhotoSwiper.astro';
 import HotelCard from '../../components/HotelCard.astro';
-import { ODZNAKY } from '../../lib/odznaky';
+import { ODZNAKY, STRAVA_SLUGY, STRAVA_LABEL } from '../../lib/odznaky';
 import { czechNbsp } from '../../lib/typography';
 import {
   indexDestinace,
@@ -188,6 +188,9 @@ const hotelInfoText = h
 // Odznáčky hotelu z pole `odznaky` (slovník v lib/odznaky.ts). skupina 'A' =
 // info o hotelu (plný zlatý kroužek), 'B' = typ zájezdu (obrysový kroužek).
 const hotelBadges = h ? h.odznaky.map((slug) => ODZNAKY[slug]) : [];
+// Stravování: všechny možnosti, které hotel nabízí, v pevném pořadí; ta v ceně
+// je označená (Krystof, 28. 11. 2026 — klient má vidět, co všechno je možné).
+const hotelStrava = h ? STRAVA_SLUGY.filter((s) => h.strava.includes(s)) : [];
 
 // Hero fotka/slider nahoře stránky — dřív jen u destinace/oblasti, hotel
 // tam měl jen text bez podkladu (viz komentář historie: kicker-light/.display
@@ -298,10 +301,11 @@ const pageDescription =
 
   <!-- ============ ODZNÁČKY HOTELU — z pole `odznaky` (návrh: docs/navrh-stitky-hotelu.html),
        umístění pod hero/nad rozcestníkem odsouhlaseno Krystof, 21.9.2026. ============ -->
-  {kind === 'hotel' && hotelBadges.length > 0 && (
+  {kind === 'hotel' && (
     <div class="hotel-badges">
       <div class="wrap">
         <p class="hotel-badges-label">Tento hotel nabízí</p>
+        {hotelBadges.length > 0 && (
         <div class="badge-row">
           {hotelBadges.map(({ skupina, label, ikona }) => (
             <div data-kubai-trigger class={`badge ${skupina === 'A' ? 'badge-fill' : 'badge-outline'}`}>
@@ -312,6 +316,16 @@ const pageDescription =
             </div>
           ))}
         </div>
+        )}
+        <!-- Stravování — co hotel nabízí (pole strava), označená ta v ceně (strava_v_cene). -->
+        <p class="hotel-strava">
+          <span class="hotel-strava-label">Stravování</span>
+          {hotelStrava.length > 0 ? hotelStrava.map((s) => (
+            <span class:list={['hotel-strava-opt', { 'is-v-cene': s === h!.strava_v_cene }]}>
+              {STRAVA_LABEL[s]}{s === h!.strava_v_cene && <small> · v ceně</small>}
+            </span>
+          )) : <span class="hotel-strava-missing">⚠ Doplnit od klienta — možnosti stravování</span>}
+        </p>
       </div>
     </div>
   )}

@@ -256,8 +256,13 @@ const hotelCollection = defineCollection({
     // Hotelový řetězec / značka (Hilton, Belmond...). Prázdné = nezávislý hotel
     // nebo zatím neznámé.
     retezec: z.string().optional(),
-    // Typ stravy pro filtr. Prázdné = neznámé (nefabrikovat).
-    strava: z.enum(['snidane', 'polopenze', 'plna-penze', 'all-inclusive']).optional(),
+    // Stravování (Krystof, 28. 11. 2026): `strava` = VŠECHNY možnosti, které
+    // hotel nabízí (snídaně, polopenze, all inclusive… — klient je bude
+    // zaklikávat v adminu), `strava_v_cene` = ta jedna, se kterou počítá
+    // orientační cena. Filtr na /hotely hledá podle nabídky, ne podle ceny.
+    // Prázdné = zatím neuvedeno (nefabrikovat).
+    strava: z.array(z.enum(['snidane', 'polopenze', 'plna-penze', 'all-inclusive'])).default([]),
+    strava_v_cene: z.enum(['snidane', 'polopenze', 'plna-penze', 'all-inclusive']).optional(),
     // Odznáčky hotelu (slugy viz web/src/lib/odznaky.ts, kde jsou i popisky/ikony).
     odznaky: z
       .array(

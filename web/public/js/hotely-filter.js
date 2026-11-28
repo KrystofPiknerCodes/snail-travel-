@@ -60,7 +60,11 @@
       if (ok && r.length) ok = r.some(function (x) { return x === '_nezavisle' ? d.retezec === '' : d.retezec === x; });
       if (ok && hv.length && hv.indexOf(d.hvezdy) === -1) ok = false;
       if (ok && ce.length && ce.indexOf(d.cena) === -1) ok = false;
-      if (ok && st.length && st.indexOf(d.strava) === -1) ok = false;
+      // Strava: hotel projde, když NABÍZÍ aspoň jednu z vybraných možností.
+      if (ok && st.length) {
+        var nabizi = (d.strava || '').split(' ');
+        ok = st.some(function (x) { return nabizi.indexOf(x) !== -1; });
+      }
       if (ok && od.length) {
         var have = (d.odznaky || '').split(' ');
         ok = od.every(function (o) { return have.indexOf(o) !== -1; });

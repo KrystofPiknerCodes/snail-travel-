@@ -402,6 +402,13 @@
   color: var(--ink-soft);
   margin: 0 0 16px;
 }
+/* Stravování pod odznáčky (co hotel nabízí, v ceně zvýrazněné) */
+.hotel-strava { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 16px; }
+.hotel-strava-label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin-right: 6px; }
+.hotel-strava-opt { padding: 7px 15px; border: 1px solid var(--line); border-radius: 100px; background: var(--white); color: var(--ink); }
+.hotel-strava-opt small { font-size: 14px; color: var(--gold-deep); }
+.hotel-strava-opt.is-v-cene { border-color: var(--gold); }
+.hotel-strava-missing { color: var(--ink-soft); font-size: 15px; }
 .badge-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 16px; }
 .badge { display: flex; flex-direction: column; align-items: center; width: 88px; text-align: center; gap: 9px; }
 .badge-ring {
